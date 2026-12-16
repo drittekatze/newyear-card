@@ -2,974 +2,666 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#06141f">
-<title>З Новим роком ✨</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a0d2e">
+<title>Асьці ✨</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-  html, body {
-    min-height: 100%;
-    font-family: 'Manrope', system-ui, sans-serif;
-    background: #06141f;
-    color: #eaf6ff;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
+  :root{
+    --bg1:#120720;
+    --bg2:#231033;
+    --bg3:#341447;
+    --gold:#ffd76e;
+    --gold2:#fff3c4;
+    --pink:#ff8fb8;
+    --violet:#b78cff;
+    --text:#ffffff;
+    --muted:rgba(255,255,255,.78);
+    --card-border:rgba(255,215,110,.25);
   }
 
-  body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 20px;
-    perspective: 1400px;
+  /* світла тема */
+  body.light{
+    --bg1:#fdf6ff;
+    --bg2:#f6e9ff;
+    --bg3:#ecd7ff;
+    --text:#2a123d;
+    --muted:rgba(42,18,61,.75);
+    --card-border:rgba(160,90,200,.35);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  html,body{
+    width:100%;
+    min-height:100%;
+    overflow-x:hidden;
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
     background:
-      radial-gradient(ellipse at 20% 10%, #0d3b52 0%, transparent 45%),
-      radial-gradient(ellipse at 80% 20%, #1a1f5a 0%, transparent 45%),
-      radial-gradient(ellipse at 50% 100%, #0e2d4a 0%, transparent 55%),
-      linear-gradient(160deg, #04101a 0%, #06141f 50%, #0a1e32 100%);
-    position: relative;
+      radial-gradient(ellipse 120% 70% at 50% -10%, var(--bg3) 0%, transparent 55%),
+      radial-gradient(ellipse 100% 60% at 50% 110%, #3a0f3a 0%, transparent 50%),
+      linear-gradient(180deg, var(--bg2) 0%, var(--bg1) 100%);
+    background-attachment:fixed;
+    color:var(--text);
+    user-select:none;
+    -webkit-user-select:none;
+    transition:background .5s ease, color .4s ease;
+  }
+  body.light{
+    background:
+      radial-gradient(ellipse 120% 70% at 50% -10%, #fff 0%, transparent 55%),
+      radial-gradient(ellipse 100% 60% at 50% 110%, #ffd6f0 0%, transparent 50%),
+      linear-gradient(180deg, var(--bg2) 0%, var(--bg1) 100%);
   }
 
-  /* CANVAS */
-  #snow, #stars, #confetti {
-    position: fixed; inset: 0; pointer-events: none;
-  }
-  #snow { z-index: 1; }
-  #stars { z-index: 2; }
-  #confetti { z-index: 99; }
-
-  /* ГІРЛЯНДА ЗВЕРХУ */
-  .garland {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 60px;
-    z-index: 5;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  .bulb {
-    position: absolute;
-    top: 8px;
-    width: 14px;
-    height: 18px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 30%, #fff 0%, var(--c) 40%, transparent 75%);
-    box-shadow: 0 0 18px var(--c), 0 0 36px var(--c);
-    animation: bulbBlink 2.4s ease-in-out infinite;
-  }
-  @keyframes bulbBlink {
-    0%, 100% { opacity: 0.55; transform: scale(0.95); }
-    50%      { opacity: 1; transform: scale(1.12); }
+  #confetti{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:2;
   }
 
-  /* СВІТІННЯ ЗА ПАЛЬЦЕМ */
-  #glow {
-    position: fixed; width: 360px; height: 360px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(120,220,255,0.35), rgba(120,160,255,0.1) 40%, transparent 70%);
-    filter: blur(40px); pointer-events: none; z-index: 90;
-    transform: translate(-50%, -50%); opacity: 0;
-    transition: opacity 0.5s ease; will-change: transform, opacity;
-    mix-blend-mode: screen;
+  /* ---------- ВЕРХНІ КНОПКИ ---------- */
+  .top-bar{
+    position:fixed;
+    top:14px;
+    left:0; right:0;
+    z-index:30;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 16px;
+    pointer-events:none;
+  }
+  .top-btn{
+    width:46px; height:46px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.15rem;
+    color:#fff;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    pointer-events:auto;
+    cursor:pointer;
+    transition:transform .3s ease, background .3s ease;
+  }
+  .top-btn:active{ transform:scale(.92); }
+  .top-btn.en{ font-size:.8rem; font-weight:700; letter-spacing:.5px; }
+  body.light .top-btn{
+    color:#3a1d55;
+    background:rgba(255,255,255,.6);
+    border-color:rgba(160,90,200,.25);
   }
 
-  /* КАРТКА */
-  .card {
-    position: relative; z-index: 10; width: 100%; max-width: 440px;
-    padding: 48px 28px 36px; border-radius: 32px;
-    background: linear-gradient(155deg, rgba(14,40,60,0.86), rgba(8,20,36,0.94));
-    border: 1px solid rgba(140,200,255,0.35);
-    box-shadow:
-      0 40px 100px -30px rgba(0,0,0,0.85),
-      0 0 70px -20px rgba(120,200,255,0.35);
-    text-align: center;
-    transition: transform 0.1s ease-out;
-    transform-style: preserve-3d;
-    will-change: transform;
+  /* ---------- КАРТКА-СТОРІНКА ---------- */
+  .wrap{
+    position:relative;
+    z-index:10;
+    max-width:460px;
+    margin:0 auto;
+    min-height:100vh;
+    padding:76px 18px 40px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
   }
 
-  .eyebrow {
-    font-size: 11px; letter-spacing: 7px; text-transform: uppercase;
-    color: #8fd3ff; margin-bottom: 8px;
+  .page-card{
+    width:100%;
+    flex:1;
+    border-radius:28px;
+    border:1px solid var(--card-border);
+    background:rgba(255,255,255,.03);
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+    padding:28px 20px 26px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  body.light .page-card{
+    background:rgba(255,255,255,.55);
   }
 
-  /* ЯЛИНКА */
-  .tree {
-    font-size: 76px;
-    line-height: 1;
-    margin: 4px auto 6px;
-    display: inline-block;
-    filter: drop-shadow(0 0 24px rgba(100,255,180,0.55));
-    animation: treeFloat 3s ease-in-out infinite alternate;
+  /* контент сторінки з плавною зміною */
+  .screen{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .45s ease, transform .5s cubic-bezier(.16,1,.3,1);
+    pointer-events:none;
+    position:absolute;
+    top:28px; left:0;
+    padding:0 20px;
   }
-  @keyframes treeFloat {
-    0%   { transform: translateY(0) rotate(-2deg); }
-    100% { transform: translateY(-8px) rotate(2deg); }
-  }
-
-  /* ТАЙМЕР ДО НОВОГО РОКУ */
-  .countdown {
-    display: inline-flex;
-    gap: 10px;
-    margin: 6px auto 16px;
-    padding: 10px 14px;
-    border-radius: 18px;
-    background: rgba(20,60,90,0.5);
-    border: 1px solid rgba(140,200,255,0.25);
-  }
-  .cd-item {
-    display: flex; flex-direction: column; align-items: center;
-    min-width: 42px;
-  }
-  .cd-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 26px; font-weight: 700; color: #fff;
-    text-shadow: 0 0 14px rgba(140,220,255,0.7);
-  }
-  .cd-lbl {
-    font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
-    color: #8fb8d8; margin-top: 2px;
+  .screen.active{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+    position:relative;
+    top:0;
+    padding:0;
   }
 
-  h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 32px; font-weight: 600; line-height: 1.15;
-    margin: 8px 0 16px; color: #f2fbff;
-  }
-  h1 em {
-    font-style: normal;
-    background: linear-gradient(120deg, #8fe3ff, #b9a0ff, #8fffd0);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+  .kicker{
+    font-size:.7rem;
+    letter-spacing:3.5px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:14px;
   }
 
-  h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 30px; font-weight: 600; line-height: 1.15;
-    margin: 6px 0 16px;
-    background: linear-gradient(120deg, #8fe3ff, #b9a0ff, #8fffd0);
-    background-size: 200% auto;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: grad 6s ease-in-out infinite;
+  .big-num{
+    font-family:Georgia, 'Times New Roman', serif;
+    font-size:5.2rem;
+    line-height:1;
+    font-weight:700;
+    color:var(--violet);
+    margin:6px 0 10px;
+    text-shadow:0 0 30px rgba(183,140,255,.45);
   }
 
-  .divider {
-    width: 100px; height: 1px; margin: 0 auto 18px;
-    background: linear-gradient(90deg, transparent, #8fd3ff, transparent);
+  h1{
+    font-family:Georgia, 'Times New Roman', serif;
+    font-size:1.75rem;
+    line-height:1.25;
+    font-weight:500;
+    color:var(--text);
+    margin-bottom:8px;
+  }
+  h1 .accent{
+    color:var(--pink);
+    font-style:italic;
+  }
+  h1 .accent-gold{
+    color:var(--gold);
+    font-style:italic;
   }
 
-  p { font-size: 15px; line-height: 1.7; color: #c9e3f5; margin-bottom: 12px; }
-  p strong { color: #8fffd0; }
-
-  .signature {
-    margin-top: 16px;
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic; font-size: 19px; color: #8fd3ff;
+  .divider{
+    width:70px; height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin:14px 0 18px;
   }
 
-  /* ГОЛОВНА КНОПКА */
-  .btn-wrap { position: relative; display: inline-block; margin-top: 24px; }
-  .btn-wrap::before {
-    content: ""; position: absolute; inset: -8px; border-radius: 999px;
-    border: 1.5px solid rgba(140,220,255,0.55);
-    animation: ringPulse 2.8s ease-in-out infinite; pointer-events: none;
+  p{
+    font-size:1rem;
+    line-height:1.65;
+    color:var(--muted);
+    margin-bottom:14px;
+    max-width:340px;
   }
-  @keyframes ringPulse {
-    0%, 100% { transform: scale(1); opacity: 0.7; }
-    50%      { transform: scale(1.12); opacity: 0.15; }
-  }
-
-  .btn {
-    padding: 16px 40px; border: none; border-radius: 999px;
-    background: linear-gradient(135deg, #5ec8ff, #8f8cff, #6dffc0);
-    background-size: 250% 250%;
-    color: #04101a;
-    font-family: 'Manrope', sans-serif;
-    font-size: 15px; font-weight: 700; cursor: pointer;
-    box-shadow: 0 16px 36px -10px rgba(100,200,255,0.65);
-    transition: transform 0.15s, background-position 0.4s;
-    position: relative; overflow: hidden;
-  }
-  .btn::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.6) 50%, transparent 70%);
-    transform: translateX(-130%);
-    animation: btnShine 3.8s ease-in-out infinite;
-  }
-  @keyframes btnShine {
-    0%, 55% { transform: translateX(-130%); }
-    100%    { transform: translateX(130%); }
-  }
-  .btn:active { transform: scale(0.94); }
-
-  /* ДОДАТКОВІ КНОПКИ */
-  .actions {
-    display: flex; justify-content: center; gap: 10px;
-    margin-top: 18px; flex-wrap: wrap;
-  }
-  .mini-btn {
-    padding: 10px 16px;
-    border: 1px solid rgba(140,200,255,0.4);
-    border-radius: 999px;
-    background: rgba(14,40,60,0.6);
-    color: #8fd3ff;
-    font-family: 'Manrope', sans-serif;
-    font-size: 13px; font-weight: 600; cursor: pointer;
-    transition: all 0.2s;
-  }
-  .mini-btn:active { transform: scale(0.95); background: rgba(140,200,255,0.2); }
-
-  /* ПРИХОВАНЕ ПИСЬМО */
-  .letter {
-    max-height: 0; overflow: hidden;
-    transition: max-height 0.6s ease, margin 0.4s ease, opacity 0.6s ease;
-    opacity: 0; margin-top: 0;
-  }
-  .letter.open { max-height: 600px; opacity: 1; margin-top: 20px; }
-  .letter-inner {
-    padding: 18px 16px; border-radius: 18px;
-    background: rgba(140,200,255,0.1);
-    border: 1px dashed rgba(140,200,255,0.4);
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic; font-size: 17px; line-height: 1.6; color: #c9f0ff;
+  p strong{
+    color:var(--gold);
+    font-weight:700;
   }
 
-  /* ДРУГА / ТРЕТЯ СТОРІНКА */
-  .page-two, .page-three {
-    display: none; opacity: 0; transform: translateX(40px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-  }
-  .page-two.active, .page-three.active {
-    display: block; opacity: 1; transform: translateX(0);
-  }
-
-  .dynamic-box { margin-top: 16px; padding: 0 4px; }
-  .dynamic-box .card-note {
-    padding: 16px 14px; border-radius: 18px;
-    background: rgba(140,200,255,0.12);
-    border: 1px dashed rgba(140,200,255,0.45);
-    font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 17px; line-height: 1.55; color: #c9f0ff;
-    opacity: 0; transform: translateY(10px);
-    transition: opacity 0.4s ease, transform 0.4s ease;
-  }
-  .dynamic-box .card-note.show { opacity: 1; transform: translateY(0); }
-
-  .big-heart {
-    font-size: 90px; line-height: 1; margin: 10px auto 18px;
-    display: inline-block; animation: heartBeat 1.4s ease-in-out infinite;
-    filter: drop-shadow(0 0 24px rgba(140,220,255,0.8));
-  }
-  @keyframes heartBeat {
-    0%, 100% { transform: scale(1); }
-    15%      { transform: scale(1.18); }
-    30%      { transform: scale(1); }
-    45%      { transform: scale(1.12); }
-    60%      { transform: scale(1); }
+  .signature{
+    margin-top:14px;
+    font-family:Georgia, 'Times New Roman', serif;
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--gold);
+    line-height:1.5;
   }
 
-  /* КНОПКИ ЗВЕРХУ */
-  .audio-toggle, .theme-toggle, .lang-toggle {
-    position: fixed; top: 70px; z-index: 100;
-    height: 44px; border-radius: 999px;
-    border: 1px solid rgba(140,200,255,0.4);
-    background: rgba(10,30,50,0.78);
-    color: #8fd3ff; font-size: 16px; font-weight: 700;
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-    backdrop-filter: blur(10px);
-    transition: transform 0.3s ease;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-    padding: 0 12px;
+  .heart-big{
+    font-size:84px;
+    line-height:1;
+    margin:8px 0 14px;
+    filter:drop-shadow(0 10px 30px rgba(255,143,184,.55));
+    animation:heartBeat 1.6s ease-in-out infinite;
   }
-  .audio-toggle { left: 16px; width: 44px; font-size: 20px; }
-  .theme-toggle { right: 16px; width: 44px; font-size: 20px; }
-  .lang-toggle { right: 68px; }
-  .audio-toggle:active, .theme-toggle:active, .lang-toggle:active { transform: scale(0.9); }
-
-  .name-highlight {
-    color: #8fffd0; font-weight: 700;
-    font-family: 'Cormorant Garamond', serif; font-size: 1.15em;
-    text-shadow: 0 0 20px rgba(140,255,210,0.7);
+  @keyframes heartBeat{
+    0%,100%{ transform:scale(1); }
+    15%{ transform:scale(1.1); }
+    30%{ transform:scale(1); }
+    45%{ transform:scale(1.06); }
   }
 
-  @keyframes grad {
-    0%, 100% { background-position: 0% 50%; }
-    50%      { background-position: 100% 50%; }
+  /* ---------- КНОПКИ-ПІГУЛКИ ---------- */
+  .pill-wrap{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-top:22px;
+    width:100%;
+  }
+  .pill{
+    padding:11px 20px;
+    border-radius:999px;
+    font-size:.86rem;
+    font-weight:500;
+    color:var(--text);
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    cursor:pointer;
+    transition:transform .25s ease, background .3s ease, border-color .3s ease;
+    white-space:nowrap;
+  }
+  .pill:active{ transform:scale(.95); }
+  .pill:hover{
+    background:rgba(255,255,255,.12);
+    border-color:rgba(255,215,110,.45);
+  }
+  body.light .pill{
+    color:#3a1d55;
+    background:rgba(255,255,255,.65);
+    border-color:rgba(160,90,200,.25);
+  }
+  body.light .pill:hover{ border-color:rgba(160,90,200,.5); }
+
+  /* головна градієнтна кнопка */
+  .pill-main{
+    padding:15px 36px;
+    border:none;
+    border-radius:999px;
+    font-size:1rem;
+    font-weight:700;
+    color:#2a1035;
+    background:linear-gradient(100deg, var(--pink) 0%, var(--violet) 100%);
+    box-shadow:0 10px 30px rgba(255,143,184,.35), 0 0 0 1px rgba(255,255,255,.25) inset;
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .3s ease;
+    margin:10px 0;
+  }
+  .pill-main:active{ transform:scale(.95); }
+  .pill-main:hover{
+    box-shadow:0 14px 40px rgba(255,143,184,.5), 0 0 0 1px rgba(255,255,255,.35) inset;
+  }
+
+  /* ---------- НИЖНЯ ПАНЕЛЬ НАВІГАЦІЇ ---------- */
+  .nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-top:26px;
+    padding-bottom:20px;
+  }
+
+  /* прогрес */
+  .progress{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    margin-bottom:18px;
+  }
+  .dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:rgba(255,255,255,.22);
+    transition:all .35s ease;
+  }
+  .dot.active{
+    background:var(--gold);
+    box-shadow:0 0 12px var(--gold);
+    transform:scale(1.3);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
   }
 </style>
 </head>
 <body>
 
-  <div class="garland" id="garland"></div>
+<canvas id="confetti"></canvas>
 
-  <button class="audio-toggle" id="audioToggle" title="Музика">🔇</button>
-  <button class="lang-toggle" id="langToggle" title="Мова">UA</button>
-  <button class="theme-toggle" id="themeToggle" title="Сніг">❄️</button>
+<!-- верхні кнопки -->
+<div class="top-bar">
+  <button class="top-btn" id="soundBtn" aria-label="звук">🔇</button>
+  <button class="top-btn en" id="langBtn" aria-label="мова">EN</button>
+  <button class="top-btn" id="themeBtn" aria-label="тема">☀️</button>
+</div>
 
-  <canvas id="snow"></canvas>
-  <canvas id="stars"></canvas>
-  <canvas id="confetti"></canvas>
-  <div id="glow"></div>
+<div class="wrap">
+  <div class="page-card">
 
-  <main class="card" id="card">
+    <div class="progress" id="progress">
+      <div class="dot active" data-s="0"></div>
+      <div class="dot" data-s="1"></div>
+      <div class="dot" data-s="2"></div>
+      <div class="dot" data-s="3"></div>
+    </div>
 
-    <!-- ПЕРША ЧАСТИНА -->
-    <div class="page-one" id="pageOne">
-      <div class="eyebrow" data-i18n="eyebrow">Happy New Year</div>
-      <div class="tree">🎄</div>
-
-      <div class="countdown" id="countdown">
-        <div class="cd-item"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl" id="cdLblDays">днів</span></div>
-        <div class="cd-item"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl" id="cdLblHours">год</span></div>
-        <div class="cd-item"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl" id="cdLblMins">хв</span></div>
-        <div class="cd-item"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl" id="cdLblSecs">сек</span></div>
-      </div>
-
-      <h1 id="title">З Новим роком,<br><em>особлива</em> 🤍</h1>
+    <!-- ЕКРАН 0: ГОЛОВНА -->
+    <div class="screen active" data-screen="0">
+      <div class="kicker">З Новим роком</div>
+      <div class="big-num">2027</div>
+      <h1>З Новим роком,<br><span class="accent">особлива</span> 🤍</h1>
       <div class="divider"></div>
+      <p>Нехай цей рік принесе тобі багато <strong>легких днів</strong>, теплих моментів і тих самих митей, коли просто добре на душі.</p>
+      <p>Бажаю менше зайвої метушні, більше <strong>спокою, натхнення</strong> та приводів для щирої посмішки.</p>
+      <p>Мені реально дуже цінно наше спілкування — ти особлива, і хочеться, щоб хороших подій у тебе ставало тільки більше. 💛</p>
+      <div class="signature">з теплом, для тебе ✨</div>
 
-      <p data-i18n="p1a">Нехай цей рік принесе тобі багато <strong>легких днів</strong>, теплих моментів і тих самих митей, коли просто добре на душі.</p>
-      <p data-i18n="p1b">Бажаю менше зайвої метушні, більше <strong>спокою, натхнення</strong> та приводів для щирої посмішки.</p>
-      <p data-i18n="p1c">Мені реально дуже цінно наше спілкування — ти особлива, і хочеться, щоб хороших подій у тебе ставало тільки більше. 💛</p>
+      <button class="pill-main" id="startBtn">Натисни 💫</button>
 
-      <div class="signature" data-i18n="sig1">з теплом, для тебе ✨</div>
-
-      <div class="btn-wrap">
-        <button class="btn" id="surprise" type="button">Запустити снігопад ❄️</button>
-      </div>
-
-      <div class="actions">
-        <button class="mini-btn" id="openLetter" data-i18n="letterBtn">💌 Лист</button>
-        <button class="mini-btn" id="nextPage" data-i18n="nextBtn">Далі →</button>
-      </div>
-
-      <div class="letter" id="letter">
-        <div class="letter-inner" data-i18n="letterText">
-          Дякую, що ти є. Дякую за сміх, за розмови до ранку,
-          за підтримку і за те, що поруч. Нехай цей рік буде добрим
-          до тебе — ти цього заслуговуєш. 💛
-        </div>
+      <div class="pill-wrap">
+        <button class="pill" data-go="1">Далі →</button>
       </div>
     </div>
 
-    <!-- ДРУГА ЧАСТИНА -->
-    <div class="page-two" id="pageTwo">
-      <div class="eyebrow" data-i18n="part2">Частина 2</div>
-      <h2 data-i18n="p2title">І ще дещо 💌</h2>
+    <!-- ЕКРАН 1: ЧАСТИНА 1 -->
+    <div class="screen" data-screen="1">
+      <div class="kicker">Частина 1</div>
+      <h1>Аська, привіт <span class="accent">✨</span></h1>
       <div class="divider"></div>
+      <p>Цього року сталося багато чого, але найкраще — <strong>це те, що я тебе знаю</strong>.</p>
+      <p>І це не просто слова. Ти — людина, поруч з якою стає тепліше, навіть коли за вікном сніг і мороз.</p>
+      <p>Дякую, що ти є. 💛</p>
+      <div class="signature">з теплом, для тебе ✨</div>
 
-      <p data-i18n="p2a">Ти знаєш, я не дуже вмію гарно писати привітання 😅 Але хочу, щоб ти знала головне:</p>
-      <p data-i18n="p2b">мені <strong>реально пощастило</strong> з тобою. Ти — людина, з якою хочеться і сміятися до сліз, і просто мовчати. І це рідкість.</p>
-      <p data-i18n="p2c">Тож нехай цей рік буде таким, як ти сама: <strong>теплим, справжнім і трохи божевільним</strong> ✨</p>
-
-      <div class="signature" data-i18n="sig2">з теплом і чимось більшим, ніж дружба 🤍</div>
-
-      <div class="actions">
-        <button class="mini-btn" id="prevPage" data-i18n="prevBtn">← Назад</button>
-        <button class="mini-btn" id="finalBoom" data-i18n="boomBtn">🎉 Салют</button>
-        <button class="mini-btn" id="nextPageTwo" data-i18n="finalBtn">Фінал ✨</button>
-      </div>
-
-      <div class="actions" style="margin-top: 12px;">
-        <button class="mini-btn" id="wishBtn" data-i18n="wishBtn">🎲 Побажання</button>
-        <button class="mini-btn" id="questionBtn" data-i18n="qBtn">🤫 Питання</button>
-        <button class="mini-btn" id="coffeeBtn" data-i18n="coffeeBtn">☕ На каву</button>
-      </div>
-
-      <div id="dynamicBox" class="dynamic-box"></div>
-    </div>
-
-    <!-- ТРЕТЯ ЧАСТИНА -->
-    <div class="page-three" id="pageThree">
-      <div class="eyebrow" data-i18n="finalEyebrow">Фінал</div>
-      <div class="big-heart" id="bigHeart">🤍</div>
-      <h2 data-i18n="p3title">Дякую, що дійшла до кінця 💛</h2>
-      <div class="divider"></div>
-
-      <p data-i18n="p3a">Ця маленька листівка — лише крихта того, що я хотів би тобі сказати.</p>
-      <p data-i18n="p3b">Але головне ти вже знаєш: <strong>ти особлива</strong>. І не тільки сьогодні.</p>
-      <p data-i18n="p3c">Нехай цей рік буде роком, який ти згадуватимеш з посмішкою. А я, якщо що, поруч 🤍</p>
-
-      <div class="signature" data-i18n="sig3">з теплом і чимось більшим ✨</div>
-
-      <div class="actions">
-        <button class="mini-btn" id="prevPageTwo" data-i18n="prevBtn2">← Назад</button>
-        <button class="mini-btn" id="restartBtn" data-i18n="restartBtn">↺ Спочатку</button>
+      <div class="pill-wrap">
+        <button class="pill" data-go="0">← Назад</button>
+        <button class="pill" data-go="2">Далі →</button>
       </div>
     </div>
 
-  </main>
+    <!-- ЕКРАН 2: ЧАСТИНА 2 -->
+    <div class="screen" data-screen="2">
+      <div class="kicker">Частина 2</div>
+      <h1>І ще дещо <span class="accent-gold">💜</span></h1>
+      <div class="divider"></div>
+      <p>Ти знаєш, я не дуже вмію гарно писати привітання 😅 Але хочу, щоб ти знала головне:</p>
+      <p>мені <strong>реально пощастило</strong> з тобою. Ти — людина, з якою хочеться сміятися до сліз, і просто мовчати. І це рідкість.</p>
+      <p>Тож нехай цей рік буде таким, як ти сама: <strong>теплим, справжнім і трохи божевільним</strong> ✨</p>
+      <div class="signature">з теплом і чимось більшим, ніж дружба 🤍</div>
 
-  <audio id="bgAudio" loop preload="auto">
-    <source src="./music.mp3" type="audio/mpeg">
-  </audio>
+      <div class="pill-wrap">
+        <button class="pill" data-go="1">← Назад</button>
+        <button class="pill" id="saluteBtn">🎉 Салют</button>
+        <button class="pill" data-go="3">Фінал ✨</button>
+      </div>
+    </div>
+
+    <!-- ЕКРАН 3: ФІНАЛ -->
+    <div class="screen" data-screen="3">
+      <div class="kicker">Фінал</div>
+      <div class="heart-big">🤍</div>
+      <h1>Дякую, що дійшла до кінця <span class="accent">💜</span></h1>
+      <div class="divider"></div>
+      <p>Ця маленька листівка — лише крихта того, що я хотів тобі сказати.</p>
+      <p>Але головне ти вже знаєш: <strong>ти особлива</strong>. І не тільки сьогодні.</p>
+      <p>Нехай цей рік буде роком, який ти згадуватимеш з посмішкою. А я, якщо що, <strong>поруч</strong> 🤍</p>
+      <div class="signature">з теплом і чимось більшим ✨</div>
+
+      <div class="pill-wrap">
+        <button class="pill" data-go="2">← Назад</button>
+        <button class="pill" id="restartBtn">↻ Спочатку</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- додаткові кнопки-пігулки внизу -->
+  <div class="nav" id="extraNav">
+    <button class="pill" data-go="0">Головна</button>
+    <button class="pill" data-go="1">Частина 1</button>
+    <button class="pill" data-go="2">Частина 2</button>
+    <button class="pill" data-go="3">Фінал ✨</button>
+  </div>
+</div>
 
 <script>
-  'use strict';
-
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const rand = (min, max) => Math.random() * (max - min) + min;
-  const COLORS = ['#8fe3ff', '#b9a0ff', '#8fffd0', '#ffffff', '#ffd98a', '#ff9ec4'];
-
- /* СЛОВНИК */
-  const translations = {
-    ua: {
-      docTitle: 'З Новим роком ✨',
-      titleDefault: 'З Новим роком,<br><em>особлива</em> 🤍',
-      titleWithName: (n) => `З Новим роком,<br><em class="name-highlight">${n}</em> 🤍`,
-      docTitleName: (n) => `З Новим роком, ${n} ✨`,
-      eyebrow: 'Happy New Year',
-      days: 'днів', hours: 'год', mins: 'хв', secs: 'сек',
-      p1a: 'Нехай цей рік принесе тобі багато <strong>легких днів</strong>, теплих моментів і тих самих митей, коли просто добре на душі.',
-      p1b: 'Бажаю менше зайвої метушні, більше <strong>спокою, натхнення</strong> та приводів для щирої посмішки.',
-      p1c: 'Мені реально дуже цінно наше спілкування — ти особлива, і хочеться, щоб хороших подій у тебе ставало тільки більше. 💛',
-      sig1: 'з теплом, для тебе ✨',
-      surprise: ['Запустити снігопад ❄️', 'Ще снігу ❄️', 'Ти чудова ✨', 'З Новим роком! 🎄', 'Обіймаю 🤗'],
-      letterBtn: '💌 Лист', letterBtnClose: '💌 Закрити', nextBtn: 'Далі →',
-      letterText: 'Дякую, що ти є. Дякую за сміх, за розмови до ранку, за підтримку і за те, що поруч. Нехай цей рік буде добрим до тебе — ти цього заслуговуєш. 💛',
-      part2: 'Частина 2', p2title: 'І ще дещо 💌',
-      p2a: 'Ти знаєш, я не дуже вмію гарно писати привітання 😅 Але хочу, щоб ти знала головне:',
-      p2b: 'мені <strong>реально пощастило</strong> з тобою. Ти — людина, з якою хочеться і сміятися до сліз, і просто мовчати. І це рідкість.',
-      p2c: 'Тож нехай цей рік буде таким, як ти сама: <strong>теплим, справжнім і трохи божевільним</strong> ✨',
-      sig2: 'з теплом і чимось більшим, ніж дружба 🤍',
-      prevBtn: '← Назад', boomBtn: '🎉 Салют', finalBtn: 'Фінал ✨',
-      wishBtn: '🎲 Побажання', qBtn: '🤫 Питання', coffeeBtn: '☕ На каву',
-      finalEyebrow: 'Фінал', p3title: 'Дякую, що дійшла до кінця 💛',
-      p3a: 'Ця маленька листівка — лише крихта того, що я хотів би тобі сказати.',
-      p3b: 'Але головне ти вже знаєш: <strong>ти особлива</strong>. І не тільки сьогодні.',
-      p3c: 'Нехай цей рік буде роком, який ти згадуватимеш з посмішкою. А я, якщо що, поруч 🤍',
-      sig3: 'з теплом і чимось більшим ✨',
-      prevBtn2: '← Назад', restartBtn: '↺ Спочатку',
-      wishes: [
-        'Щоб у тебе завжди був привід усміхатися (і бажано — мені) 😄',
-        'Більше легких днів... і трохи часу для мене ✨',
-        'Нехай усі плани складаються (особливо ті, що зі мною) 😉',
-        'Нехай цей рік принесе більше сонця, тепла і... несподіваних зустрічей 💫',
-        'Бажаю, щоб у тебе було все, що ти хочеш. А якщо раптом чогось не вистачить — я поруч 🤍'
-      ],
-      qQuestion: `<strong>Питання на засипку:</strong><br>Скільки разів я хотів написати тобі щось тепліше, ніж просто «привіт»?<br><br><span style="opacity: 0.7; font-size: 0.9em;">(натисни ще раз, щоб дізнатися відповідь)</span>`,
-      qAnswer: `<strong>Відповідь:</strong><br>Більше, ніж ти думаєш 🤍`,
-      coffeeNote: `☕ <strong>Пропозиція, від якої важко відмовитися:</strong><br>Давай якось вип’ємо кави? (можна з десертом, можна просто так)<br><br><span style="opacity: 0.8;">Це не просто привід побачитися, якщо що 😉</span>`
-    },
-    en: {
-      docTitle: 'Happy New Year ✨',
-      titleDefault: 'Happy New Year,<br><em>special one</em> 🤍',
-      titleWithName: (n) => `Happy New Year,<br><em class="name-highlight">${n}</em> 🤍`,
-      docTitleName: (n) => `Happy New Year, ${n} ✨`,
-      eyebrow: 'Happy New Year',
-      days: 'days', hours: 'hrs', mins: 'min', secs: 'sec',
-      p1a: 'May this year bring you lots of <strong>easy days</strong>, warm moments, and those little times when your soul just feels good.',
-      p1b: 'Wishing you less unnecessary rush, more <strong>calm and inspiration</strong>, and reasons for a genuine smile.',
-      p1c: 'I truly value our connection — you are special, and I want only more good things to come your way. 💛',
-      sig1: 'with warmth, for you ✨',
-      surprise: ['Make it snow ❄️', 'More snow ❄️', 'You’re amazing ✨', 'Happy New Year! 🎄', 'Hugs 🤗'],
-      letterBtn: '💌 Letter', letterBtnClose: '💌 Close', nextBtn: 'Next →',
-      letterText: 'Thank you for being you. Thank you for the laughter, for late-night talks, for the support, and for being there. May this year be kind to you — you deserve it. 💛',
-      part2: 'Part 2', p2title: 'And one more thing 💌',
-      p2a: 'You know, I’m not great at writing wishes 😅 But I want you to know the main thing:',
-      p2b: 'I’m <strong>really lucky</strong> to have you. You’re someone I can laugh with until I cry, and just stay silent with. And that’s rare.',
-      p2c: 'So may this year be just like you: <strong>warm, real, and a little crazy</strong> ✨',
-      sig2: 'with warmth and something more than friendship 🤍',
-      prevBtn: '← Back', boomBtn: '🎉 Fireworks', finalBtn: 'Finale ✨',
-      wishBtn: '🎲 Wish', qBtn: '🤫 Question', coffeeBtn: '☕ Coffee?',
-      finalEyebrow: 'Finale', p3title: 'Thank you for making it to the end 💛',
-      p3a: 'This little card is just a tiny piece of what I’d like to tell you.',
-      p3b: 'But you already know the main thing: <strong>you are special</strong>. And not just today.',
-      p3c: 'May this year be one you remember with a smile. And I’m here if anything 🤍',
-      sig3: 'with warmth and something more ✨',
-      prevBtn2: '← Back', restartBtn: '↺ Start over',
-      wishes: [
-        'May you always have a reason to smile (preferably — me) 😄',
-        'More easy days... and a little time for me ✨',
-        'May all your plans work out (especially the ones with me) 😉',
-        'May this year bring more sun, warmth, and... unexpected meetings 💫',
-        'I wish you everything you want. And if something’s missing — I’m here 🤍'
-      ],
-      qQuestion: `<strong>Late-night question:</strong><br>How many times did I want to text you something warmer than just “hey”?<br><br><span style="opacity: 0.7; font-size: 0.9em;">(tap again to see the answer)</span>`,
-      qAnswer: `<strong>Answer:</strong><br>More than you think 🤍`,
-      coffeeNote: `☕ <strong>An offer hard to refuse:</strong><br>Shall we grab coffee sometime? (with dessert, or just like that)<br><br><span style="opacity: 0.8;">It’s not just an excuse to see you, by the way 😉</span>`
-    }
-  };
-
-  const params = new URLSearchParams(location.search);
-  let safeName = '';
-  if (params.get('name') && params.get('name').trim().length > 0 && params.get('name').length < 40) {
-    safeName = params.get('name').trim().replace(/[<>]/g, '');
-  }
-
-  let currentLang = localStorage.getItem('ny-lang') || (params.get('lang') === 'en' ? 'en' : 'ua');
-
-  /* ГІРЛЯНДА */
-  const garland = document.getElementById('garland');
-  const bulbColors = ['#ff6b9d', '#ffd166', '#6dffc0', '#5ec8ff', '#c084fc'];
-  for (let i = 0; i < 14; i++) {
-    const b = document.createElement('span');
-    b.className = 'bulb';
-    b.style.left = (4 + i * 7) + '%';
-    b.style.setProperty('--c', bulbColors[i % bulbColors.length]);
-    b.style.animationDelay = (i * 0.15) + 's';
-    garland.appendChild(b);
-  }
-
-  /* СНІГ */
-  const snowCanvas = document.getElementById('snow');
-  const sctx = snowCanvas.getContext('2d');
-  let snow = [];
-  let snowBurst = 0;
-
-  function initSnow() {
-    snowCanvas.width = innerWidth * dpr;
-    snowCanvas.height = innerHeight * dpr;
-    snowCanvas.style.width = innerWidth + 'px';
-    snowCanvas.style.height = innerHeight + 'px';
-    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    snow = [];
-    const N = Math.floor((innerWidth * innerHeight) / 9000);
-    for (let i = 0; i < N; i++) {
-      snow.push({
-        x: rand(0, innerWidth),
-        y: rand(0, innerHeight),
-        r: rand(1, 3.5),
-        vy: rand(0.4, 1.4),
-        vx: rand(-0.4, 0.4),
-        a: rand(0, Math.PI * 2),
-        aSpeed: rand(0.01, 0.03),
-      });
-    }
-  }
-  initSnow();
-
-  function drawSnow() {
-    sctx.clearRect(0, 0, innerWidth, innerHeight);
-    for (const f of snow) {
-      f.y += f.vy; f.x += f.vx; f.a += f.aSpeed;
-      if (f.y > innerHeight + 10) { f.y = -10; f.x = rand(0, innerWidth); }
-      if (f.x < -10) f.x = innerWidth + 10;
-      if (f.x > innerWidth + 10) f.x = -10;
-      sctx.beginPath();
-      sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      sctx.fillStyle = `rgba(255,255,255,${0.5 + Math.abs(Math.sin(f.a)) * 0.4})`;
-      sctx.shadowBlur = 8;
-      sctx.shadowColor = 'rgba(200,240,255,0.9)';
-      sctx.fill();
-    }
-    sctx.shadowBlur = 0;
-    requestAnimationFrame(drawSnow);
-  }
-  drawSnow();
-
-  /* ЗІРКИ */
-  const starsCanvas = document.getElementById('stars');
-  const stctx = starsCanvas.getContext('2d');
-  let stars = [];
-  function initStars() {
-    starsCanvas.width = innerWidth * dpr;
-    starsCanvas.height = innerHeight * dpr;
-    starsCanvas.style.width = innerWidth + 'px';
-    starsCanvas.style.height = innerHeight + 'px';
-    stctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    stars = [];
-    const N = Math.floor((innerWidth * innerHeight) / 18000);
-    for (let i = 0; i < N; i++) {
-      stars.push({ x: rand(0, innerWidth), y: rand(0, innerHeight), r: rand(0.5, 1.6), tw: rand(0, Math.PI * 2), sp: rand(0.015, 0.04) });
-    }
-  }
-  initStars();
-  function drawStars() {
-    stctx.clearRect(0, 0, innerWidth, innerHeight);
-    for (const s of stars) {
-      s.tw += s.sp;
-      stctx.beginPath();
-      stctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      stctx.fillStyle = `rgba(200,230,255,${0.2 + Math.abs(Math.sin(s.tw)) * 0.6})`;
-      stctx.fill();
-    }
-    requestAnimationFrame(drawStars);
-  }
-  drawStars();
-
-  /* КОНФЕТІ */
-  const cCanvas = document.getElementById('confetti');
-  const cctx = cCanvas.getContext('2d');
+(() => {
+  /* ================= КОНФЕТІ ================= */
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let W, H, dpr;
   let pieces = [];
-  function resizeConfetti() {
-    cCanvas.width = innerWidth * dpr;
-    cCanvas.height = innerHeight * dpr;
-    cCanvas.style.width = innerWidth + 'px';
-    cCanvas.style.height = innerHeight + 'px';
-    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  let running = true;
+
+  const COLORS = ['#ff8fb8','#ffd76e','#b78cff','#6be3ff','#ffffff','#ff7a7a','#8affc1'];
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build();
   }
-  resizeConfetti();
 
-  addEventListener('resize', () => { initSnow(); initStars(); resizeConfetti(); });
-
-  function burst(count = 90, ox, oy) {
-    const cx = ox ?? innerWidth / 2, cy = oy ?? innerHeight * 0.32;
-    for (let i = 0; i < count; i++) {
-      const angle = rand(0, Math.PI * 2), speed = rand(3, 12);
-      pieces.push({
-        x: cx, y: cy,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 5,
-        size: rand(5, 11),
-        color: COLORS[Math.floor(Math.random() * COLORS.length)],
-        rot: rand(0, Math.PI * 2), vr: rand(-0.4, 0.4),
-        life: 1,
-        shape: Math.random() < 0.3 ? 'star' : 'rect',
-        glow: Math.random() < 0.4,
-      });
+  function build(){
+    const count = W < 480 ? 70 : 110;
+    pieces = [];
+    for (let i = 0; i < count; i++){
+      pieces.push(makePiece(true));
     }
   }
 
-  function drawStar(x, y, r) {
-    cctx.beginPath();
-    for (let i = 0; i < 5; i++) {
-      const a1 = (Math.PI / 2) + i * (Math.PI * 2 / 5);
-      const a2 = a1 + Math.PI / 5;
-      cctx.lineTo(x + Math.cos(a1) * r, y + Math.sin(a1) * r);
-      cctx.lineTo(x + Math.cos(a2) * r * 0.45, y + Math.sin(a2) * r * 0.45);
-    }
-    cctx.closePath();
-    cctx.fill();
+  function makePiece(initial){
+    const isHeart = Math.random() < 0.12;
+    return {
+      x: Math.random() * W,
+      y: initial ? Math.random() * H : -20,
+      w: Math.random() * 8 + 6,
+      h: Math.random() * 5 + 4,
+      vy: Math.random() * 1.2 + 0.6,
+      vx: (Math.random() - 0.5) * 0.8,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.08,
+      color: COLORS[(Math.random() * COLORS.length) | 0],
+      isHeart,
+      sway: Math.random() * Math.PI * 2,
+      swaySpeed: Math.random() * 0.03 + 0.01
+    };
   }
 
-  function loopConfetti() {
-    cctx.clearRect(0, 0, innerWidth, innerHeight);
-    pieces = pieces.filter(p => p.life > 0 && p.y < innerHeight + 80);
-    for (const p of pieces) {
-      p.x += p.vx; p.y += p.vy;
-      p.vy += 0.24; p.vx *= 0.99;
-      p.rot += p.vr; p.life -= 0.0065;
-      cctx.save();
-      cctx.translate(p.x, p.y);
-      cctx.rotate(p.rot);
-      cctx.globalAlpha = Math.max(p.life, 0);
-      cctx.fillStyle = p.color;
-      if (p.glow) { cctx.shadowBlur = 14; cctx.shadowColor = p.color; }
-      if (p.shape === 'star') drawStar(0, 0, p.size * 0.9);
-      else cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 1.8);
-      cctx.restore();
-    }
-    requestAnimationFrame(loopConfetti);
-  }
-  loopConfetti();
-
-  /* ТАЙМЕР ДО НОВОГО РОКУ */
-  function updateCountdown() {
-    const now = new Date();
-    let nextYear = now.getFullYear() + 1;
-    let target = new Date(nextYear, 0, 1, 0, 0, 0);
-    // Якщо сьогодні вже 1 січня — рахуємо до наступного
-    if (now.getMonth() === 0 && now.getDate() === 1) {
-      target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
-    }
-    const diff = target - now;
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const mins = Math.floor((diff / (1000 * 60)) % 60);
-    const secs = Math.floor((diff / 1000) % 60);
-    document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
-    document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-    document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
-    document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
-  }
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-
-  /* ЗАСТОСУВАННЯ МОВИ */
-  const langToggle = document.getElementById('langToggle');
-  const surpriseBtn = document.getElementById('surprise');
-  let surpriseIndex = 0;
-
-  function applyLanguage(lang) {
-    currentLang = lang;
-    localStorage.setItem('ny-lang', lang);
-    const t = translations[lang];
-    document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
-    langToggle.textContent = lang === 'ua' ? 'EN' : 'UA';
-
-    const titleEl = document.getElementById('title');
-    if (safeName) {
-      titleEl.innerHTML = t.titleWithName(safeName);
-      document.title = t.docTitleName(safeName);
-    } else {
-      titleEl.innerHTML = t.titleDefault;
-      document.title = t.docTitle;
-    }
-
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (t[key]) el.innerHTML = t[key];
-    });
-
-    document.getElementById('cdLblDays').textContent = t.days;
-    document.getElementById('cdLblHours').textContent = t.hours;
-    document.getElementById('cdLblMins').textContent = t.mins;
-    document.getElementById('cdLblSecs').textContent = t.secs;
-
-    surpriseBtn.textContent = t.surprise[surpriseIndex % t.surprise.length];
-    const letterBtn = document.getElementById('openLetter');
-    letterBtn.textContent = letterEl.classList.contains('open') ? t.letterBtnClose : t.letterBtn;
-
-    if (currentNoteType === 'wish') showNote(pickWish());
-    else if (currentNoteType === 'question') showNote(questionOpen ? t.qAnswer : t.qQuestion);
-    else if (currentNoteType === 'coffee') showNote(t.coffeeNote);
+  function drawHeart(x, y, size, color){
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    const s = size / 2;
+    ctx.moveTo(x, y + s * 0.3);
+    ctx.bezierCurveTo(x, y, x - s, y, x - s, y + s * 0.45);
+    ctx.bezierCurveTo(x - s, y + s * 0.9, x, y + s * 1.2, x, y + s * 1.5);
+    ctx.bezierCurveTo(x, y + s * 1.2, x + s, y + s * 0.9, x + s, y + s * 0.45);
+    ctx.bezierCurveTo(x + s, y, x, y, x, y + s * 0.3);
+    ctx.fill();
   }
 
-  langToggle.addEventListener('click', () => applyLanguage(currentLang === 'ua' ? 'en' : 'ua'));
+  function draw(){
+    if (!running) return;
+    ctx.clearRect(0, 0, W, H);
 
-  /* ТЕМА (СНІГ БІЛЬШЕ / МЕНШЕ) */
-  const themeToggle = document.getElementById('themeToggle');
-  let snowBoost = false;
-  themeToggle.addEventListener('click', () => {
-    snowBoost = !snowBoost;
-    themeToggle.textContent = snowBoost ? '🌨️' : '❄️';
-    if (snowBoost) {
-      for (let i = 0; i < 80; i++) {
-        snow.push({ x: rand(0, innerWidth), y: rand(-100, 0), r: rand(1.5, 4.5), vy: rand(1, 2.6), vx: rand(-0.8, 0.8), a: rand(0, Math.PI * 2), aSpeed: rand(0.01, 0.03) });
+    for (let i = 0; i < pieces.length; i++){
+      const p = pieces[i];
+      p.sway += p.swaySpeed;
+      p.x += p.vx + Math.sin(p.sway) * 0.5;
+      p.y += p.vy;
+      p.rot += p.vrot;
+
+      if (p.y > H + 20){
+        pieces[i] = makePiece(false);
+        continue;
       }
-    }
-  });
+      if (p.x < -20) p.x = W + 20;
+      if (p.x > W + 20) p.x = -20;
 
-  /* СВІТІННЯ ЗА ПАЛЬЦЕМ */
-  const glowEl = document.getElementById('glow');
-  let glowVisible = false;
-  function moveGlow(x, y) {
-    glowEl.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-    if (!glowVisible) { glowEl.style.opacity = '1'; glowVisible = true; }
-  }
-  addEventListener('pointermove', e => moveGlow(e.clientX, e.clientY), { passive: true });
-  addEventListener('pointerdown', e => moveGlow(e.clientX, e.clientY), { passive: true });
-  addEventListener('pointerleave', () => { glowEl.style.opacity = '0'; glowVisible = false; });
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
 
-  /* КНОПКА «Запустити снігопад» */
-  surpriseBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const r = surpriseBtn.getBoundingClientRect();
-    burst(120, r.left + r.width / 2, r.top + r.height / 2);
-    surpriseIndex++;
-    const t = translations[currentLang];
-    surpriseBtn.textContent = t.surprise[surpriseIndex % t.surprise.length];
-    // Додаємо ще снігу
-    for (let i = 0; i < 60; i++) {
-      snow.push({ x: rand(0, innerWidth), y: rand(-80, 0), r: rand(1.5, 4), vy: rand(1, 2.5), vx: rand(-0.7, 0.7), a: rand(0, Math.PI * 2), aSpeed: rand(0.01, 0.03) });
-    }
-    if (navigator.vibrate) navigator.vibrate(15);
-  });
-
-  addEventListener('pointerdown', (e) => {
-    if (e.target.closest('#surprise')) return;
-    if (e.target.closest('.mini-btn')) return;
-    if (e.target.closest('.theme-toggle')) return;
-    if (e.target.closest('.audio-toggle')) return;
-    if (e.target.closest('.lang-toggle')) return;
-    burst(45, e.clientX, e.clientY);
-  });
-
-  /* ПАРАЛЛАКС / ГІРОСКОП */
-  const card = document.getElementById('card');
-  let tiltX = 0, tiltY = 0, tx = 0, ty = 0;
-  function applyTilt() {
-    tiltX += (tx - tiltX) * 0.08;
-    tiltY += (ty - tiltY) * 0.08;
-    card.style.transform = `rotateX(${(-tiltY * 4).toFixed(2)}deg) rotateY(${(tiltX * 4).toFixed(2)}deg)`;
-    requestAnimationFrame(applyTilt);
-  }
-  applyTilt();
-  addEventListener('pointermove', (e) => {
-    const cx = innerWidth / 2, cy = innerHeight / 2;
-    tx = (e.clientX - cx) / cx;
-    ty = (e.clientY - cy) / cy;
-  }, { passive: true });
-
-  function onOrient(e) {
-    if (e.gamma == null || e.beta == null) return;
-    tx = Math.max(-1, Math.min(1, e.gamma / 30));
-    ty = Math.max(-1, Math.min(1, (e.beta - 45) / 40));
-  }
-  addEventListener('pointerdown', () => {
-    if (typeof DeviceOrientationEvent !== 'undefined' &&
-        typeof DeviceOrientationEvent.requestPermission === 'function') {
-      DeviceOrientationEvent.requestPermission()
-        .then(s => { if (s === 'granted') addEventListener('deviceorientation', onOrient); })
-        .catch(() => {});
-    } else if (typeof DeviceOrientationEvent !== 'undefined') {
-      addEventListener('deviceorientation', onOrient);
-    }
-  }, { once: true });
-
-/* ЛИСТ / ПЕРЕХОДИ / ДИНАМІЧНІ КНОПКИ */
-  const letterBtn = document.getElementById('openLetter');
-  const letterEl = document.getElementById('letter');
-  letterBtn.addEventListener('click', () => {
-    letterEl.classList.toggle('open');
-    const t = translations[currentLang];
-    letterBtn.textContent = letterEl.classList.contains('open') ? t.letterBtnClose : t.letterBtn;
-  });
-
-  const nextBtn = document.getElementById('nextPage');
-  const prevBtn = document.getElementById('prevPage');
-  const pageOne = document.getElementById('pageOne');
-  const pageTwo = document.getElementById('pageTwo');
-  const pageThree = document.getElementById('pageThree');
-  const dynamicBox = document.getElementById('dynamicBox');
-
-  let currentNoteType = null;
-  let questionOpen = false;
-
-  function showPageTwo() {
-    pageOne.style.display = 'none';
-    pageThree.classList.remove('active');
-    pageTwo.classList.add('active');
-    dynamicBox.innerHTML = '';
-    currentNoteType = null;
-    burst(120, innerWidth * 0.5, innerHeight * 0.3);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  function showPageOne() {
-    pageTwo.classList.remove('active');
-    pageThree.classList.remove('active');
-    pageOne.style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  nextBtn.addEventListener('click', showPageTwo);
-  prevBtn.addEventListener('click', showPageOne);
-
-  document.getElementById('finalBoom').addEventListener('click', () => {
-    burst(160, innerWidth * 0.5, innerHeight * 0.35);
-    setTimeout(() => burst(120, innerWidth * 0.25, innerHeight * 0.3), 250);
-    setTimeout(() => burst(120, innerWidth * 0.75, innerHeight * 0.3), 500);
-    if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
-  });
-
-  const wishBtn = document.getElementById('wishBtn');
-  const questionBtn = document.getElementById('questionBtn');
-  const coffeeBtn = document.getElementById('coffeeBtn');
-
-  function showNote(text) {
-    dynamicBox.innerHTML = '';
-    const note = document.createElement('div');
-    note.className = 'card-note';
-    note.innerHTML = text;
-    dynamicBox.appendChild(note);
-    requestAnimationFrame(() => note.classList.add('show'));
-  }
-  function pickWish() {
-    const t = translations[currentLang];
-    return t.wishes[Math.floor(Math.random() * t.wishes.length)];
-  }
-  wishBtn.addEventListener('click', () => {
-    currentNoteType = 'wish';
-    showNote(pickWish());
-  });
-  questionBtn.addEventListener('click', () => {
-    const t = translations[currentLang];
-    currentNoteType = 'question';
-    if (!questionOpen) { questionOpen = true; showNote(t.qQuestion); }
-    else { questionOpen = false; showNote(t.qAnswer); }
-  });
-  coffeeBtn.addEventListener('click', () => {
-    const t = translations[currentLang];
-    currentNoteType = 'coffee';
-    showNote(t.coffeeNote);
-  });
-
-  const nextPageTwoBtn = document.getElementById('nextPageTwo');
-  const prevPageTwoBtn = document.getElementById('prevPageTwo');
-  const restartBtn = document.getElementById('restartBtn');
-
-  function showPageThree() {
-    pageTwo.classList.remove('active');
-    pageThree.classList.add('active');
-    burst(140, innerWidth * 0.5, innerHeight * 0.3);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  function backToPageTwo() {
-    pageThree.classList.remove('active');
-    pageTwo.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  function restartCard() {
-    pageThree.classList.remove('active');
-    pageTwo.classList.remove('active');
-    pageOne.style.display = 'block';
-    dynamicBox.innerHTML = '';
-    currentNoteType = null;
-    questionOpen = false;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  nextPageTwoBtn.addEventListener('click', showPageThree);
-  prevPageTwoBtn.addEventListener('click', backToPageTwo);
-  restartBtn.addEventListener('click', restartCard);
-
-  /* МУЗИКА */
-  const audio = document.getElementById('bgAudio');
-  const audioBtn = document.getElementById('audioToggle');
-  let audioReady = false, musicPlaying = false;
-  audio.addEventListener('canplaythrough', () => { audioReady = true; });
-  audio.addEventListener('error', () => { audioReady = false; });
-
-  let audioCtx = null, musicTimer = null, step = 0;
-  const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
-  const pattern = [0, 2, 4, 2, 1, 3, 5, 3, 0, 2, 4, 2, 1, 3, 4, 2];
-
-  function playNote(freq, time, duration = 0.9, volume = 0.06) {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine'; osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0, time);
-    gain.gain.linearRampToValueAtTime(volume, time + 0.05);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(time); osc.stop(time + duration + 0.1);
-  }
-  function playStep() {
-    if (!musicPlaying || audioReady) return;
-    const now = audioCtx.currentTime;
-    const noteIndex = pattern[step % pattern.length];
-    playNote(notes[noteIndex], now, 1.1, 0.06);
-    playNote(notes[noteIndex] * 2, now + 0.05, 0.7, 0.02);
-    step++;
-    musicTimer = setTimeout(playStep, 500);
-  }
-  function startSynth() {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    musicPlaying = true; step = 0; playStep();
-  }
-  function stopSynth() { musicPlaying = false; if (musicTimer) clearTimeout(musicTimer); }
-
-  audioBtn.addEventListener('click', () => {
-    if (audioReady || audio.src) {
-      if (!musicPlaying) {
-        audio.volume = 0.5;
-        audio.play().then(() => { musicPlaying = true; audioBtn.textContent = '🔊'; })
-          .catch(() => { startSynth(); audioBtn.textContent = '🔊'; });
+      if (p.isHeart){
+        drawHeart(0, 0, p.w * 1.3, p.color);
       } else {
-        audio.pause(); musicPlaying = false; audioBtn.textContent = '🔇'; stopSynth();
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.9;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
       }
-    } else {
-      if (!musicPlaying) { startSynth(); audioBtn.textContent = '🔊'; }
-      else { stopSynth(); audioBtn.textContent = '🔇'; }
+      ctx.restore();
     }
-  });
 
-  /* TELEGRAM MINI APP */
-  if (window.Telegram?.WebApp) {
-    const tg = window.Telegram.WebApp;
-    tg.ready(); tg.expand();
-    try { tg.setHeaderColor('#06141f'); tg.setBackgroundColor('#06141f'); } catch (err) {}
-    const startParam = tg.initDataUnsafe?.start_param;
-    if (startParam && !safeName) {
-      const clean = startParam.trim().replace(/[<>]/g, '');
-      if (clean.length > 0 && clean.length < 40) safeName = clean;
+    requestAnimationFrame(draw);
+  }
+
+  /* ================= САЛЮТ ================= */
+  let fireworks = [];
+
+  function spawnSalute(){
+    const colors = ['#ffd76e','#fff3c4','#ff8fb8','#b78cff','#6be3ff','#ffffff'];
+    const bursts = 3;
+    for (let b = 0; b < bursts; b++){
+      const cx = W * (0.25 + Math.random() * 0.5);
+      const cy = H * (0.2 + Math.random() * 0.3);
+      const count = 50;
+      for (let i = 0; i < count; i++){
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const speed = Math.random() * 4 + 2;
+        fireworks.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: Math.random() * 0.012 + 0.014,
+          color: colors[(Math.random() * colors.length) | 0],
+          size: Math.random() * 2 + 1.2
+        });
+      }
     }
   }
 
-  applyLanguage(currentLang);
+  function drawFireworks(){
+    if (fireworks.length){
+      for (let i = fireworks.length - 1; i >= 0; i--){
+        const p = fireworks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.vx *= 0.98;
+        p.vy *= 0.98;
+        p.life -= p.decay;
+        if (p.life <= 0){ fireworks.splice(i, 1); continue; }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(drawFireworks);
+  }
+
+  /* ================= ЛОГІКА ЕКРАНІВ ================= */
+  const screens = [...document.querySelectorAll('.screen')];
+  const dots = [...document.querySelectorAll('.dot')];
+  let current = 0;
+
+  function showScreen(idx){
+    if (idx < 0 || idx >= screens.length) return;
+    screens.forEach((s, i) => s.classList.toggle('active', i === idx));
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    current = idx;
+    // прокрутка вгору
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // авто-салют на фіналі
+    if (idx === 3){
+      setTimeout(spawnSalute, 300);
+      setTimeout(spawnSalute, 900);
+    }
+  }
+
+  document.querySelectorAll('[data-go]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      showScreen(Number(btn.dataset.go));
+      if (navigator.vibrate) navigator.vibrate(8);
+    });
+  });
+
+  document.getElementById('startBtn').addEventListener('click', () => {
+    showScreen(1);
+    if (navigator.vibrate) navigator.vibrate(10);
+  });
+
+  document.getElementById('saluteBtn').addEventListener('click', () => {
+    spawnSalute();
+    if (navigator.vibrate) navigator.vibrate([10, 40, 10]);
+  });
+
+  document.getElementById('restartBtn').addEventListener('click', () => {
+    showScreen(0);
+  });
+
+  /* ================= ТЕМА ================= */
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('light');
+    themeBtn.textContent = document.body.classList.contains('light') ? '🌙' : '☀️';
+  });
+
+  /* ================= МОВА (заглушка) ================= */
+  const langBtn = document.getElementById('langBtn');
+  let lang = 'uk';
+  langBtn.addEventListener('click', () => {
+    lang = lang === 'uk' ? 'en' : 'uk';
+    langBtn.textContent = lang === 'uk' ? 'EN' : 'UA';
+  });
+
+  /* ================= ЗВУК (заглушка з Web Audio) ================= */
+  const soundBtn = document.getElementById('soundBtn');
+  let soundOn = false;
+  let audioCtx = null;
+
+  function initAudio(){
+    if (!audioCtx){
+      try{
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      } catch(e){}
+    }
+  }
+
+  function playBlip(){
+    if (!soundOn || !audioCtx) return;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.value = 660;
+    g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.2);
+    o.connect(g).connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + 0.2);
+  }
+
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    if (soundOn){
+      initAudio();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      playBlip();
+    }
+  });
+
+  document.querySelectorAll('.pill, .pill-main, .top-btn').forEach(b => {
+    b.addEventListener('click', playBlip);
+  });
+
+  /* ================= СТАРТ ================= */
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(draw);
+  requestAnimationFrame(drawFireworks);
+})();
 </script>
 </body>
 </html>
